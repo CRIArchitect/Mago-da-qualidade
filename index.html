@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Dungeon da Qualidade - Estudo de Gestão</title>
+<style>
+/* ============================================
+   VARIÁVEIS - Tema Dungeon
+   ============================================ */
+:root {
+  --bg0:#090713; --bg1:#151025; --bg2:#241536; --stone:#343044;
+  --gold:#f7c96d; --gold2:#9f6b2a; --text:#fff1cf; --muted:#cbbd9d;
+  --danger:#ff5964; --ok:#75f59b; --magic:#8b5cf6; --blue:#57c7ff;
+  --heroAura:#75f59b;
+  --monsterTint: 0deg;
+
+  /* Sprites Soldier (hero) */
+  --hero-idle: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAABkCAYAAABaQU4jAAAAAXNSR0IArs4c6QAABXlJREFUeJzt3UFo3ncdx/HPZPYypSIuJH8hz6E9FOoxjsJOLRQGgqxMRWwPwzIiSHeRnSyyQU/CxmgPI455WiY4RxWcZhTSXQZz9NQ2oZR2sAhpTEHoNkSi8veQPY9Jm8NwJM/3/zyvFzzkeZ48h19483zz/PN7nn8SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOp7aNgLAHZXr2na/vWPVlc954dMDxgPI/HkNrBq0aOOXtO0B46dyPTURC7PzyXRZJj0qMe8qmWUenxp2Av4ovoD6+jJ2cHtIS9prOlRR69p2jf+dCnTUxNZubOeJDl6claTIdGjHvOqllHr0ekXWAZWLXrU0Wua9uyF15Ikz5z8XqanJnL2wmu5PD+nyRDoUY95Vcso9ujsCywDqxY96ug1TfvkT362/b5vTiVJDhw7MYwljTU96jGvahnVHp18gWVg1aJHTdeXlrN8eyXLt1eSJL+5+MfcXrw45FWNLz1qMK9qGeUeDw97AV/E9aXlbbf7A2v6s/1b9pYew7X1KO/eJ59m/1e/kutLy7l288NhLmts6VGbeVXLKPbo1AssA6sWPerot/jtG6/nBz86lZU765lOsnJnPXff3Py02qPf3xxUK3fWN48MFy+2Xf+UTlV61GNe1TIOPTqzRbh1YCWbQ+neJ5/m2s0Pc/fNucHQ6n/vwLETnd237QI96rj/l3n/z+ord9Zze/Firv7zX/n217+W3/9iNtfeXbAttcv0qMe8qkWPQnpN0/aapv3Lu4ttr2naY6d+Orj0mqZt27b98dQ32o9vXm0/vnl18BhBdocetWxt8Ydf/6rt9+k1Tbv46iuDDlsvWuwePWoxr2rRoxgDqxY96tna4sVnZtqff3ei7TVN+/RzL7RPP/dC++pbfx581WL36VGHeVXLOPXozH5/r2na8+eez7Nnn8+z32ny97+t5PUrDw9OSPb4kcfy3vsf5PEjj+XcmdOdPwNsdXrU02uadmuLJ/bty8LGxrYm586cHtyvye7So47759X5t1eTxLwaknHp0alFG1i16FFP/0jviX37kiQLGxs5mHs5uO/RJMmhycm8vLJ5mgA9dp8edfTn1fm3V7f1MK+GYxx6dG7BBlYtetTSa5r26MnZwXDqtzg0OZkkubG2Nhhil+fnNNlletSyU48kD8wrPfbGqPfozKcItzp6cjYzL76y7Zf5ocnJHJqczI21tcFjurpv2zV61PPe+x8Mrt/auJsba2uDFuw9PWrZ2mOnecXeGtUenToP1lb9IEdmHknyj3y5+U+S5MmDR7Pw0jtDXNl40qOGj1ZXH7o8P9cmyamZfyd5JEky1WweER44+K0svPROJ48Gu0iPWnbu8eC80mNvjHqPzi04+d+2VP/8MtNTE/nr/C+TJD+88LucO3M6iS2pvaJHPb1m87/SJzv30GJv6VGLHrWMao9OLjpJnjp+vL2ytDTYs72V/UkyeEPczOHDeevSpc7+fF2jRy161KJHLXrUMqo9OrdF+NTx4w+8j+dW9mfm8OFcWVra8bFdDNMVetSiRy161KJHLaPeozMLTXaO8Xl1KUpX6FGLHrXoUYsetYxDj04scqv/J0pXYnSRHrXoUYsetehRy6j36MxC7/d5wnQpRNfpUYsetehRix616AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALCz/wIf0vpEXDJeNAAAAABJRU5ErkJggg==");
+  --hero-attack: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAABkCAYAAABaQU4jAAAAAXNSR0IArs4c6QAAB6NJREFUeJzt3V9oneUdB/DvGZJe7MIxqLSno0dpGY7Ou84KDmaFsjInTLMNWb2RMuJg9WK9ddKNXg0mZV5sZUhhWGVzIUJlRIXWbcis9Gbrakc1swkzdVWGQS80Ds4u0nN80ybrycn5877J5wMhycl7yFO+fZ/f73nOe94kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACUQ6Nebw57DAAAa0ajXm++M/dhU5NVLvIAgAprNViarPLQ9AL0x2eGPQDWl+l/vT3sIbCE0+cv2MkC6CENFqxzml6A3rth2ANg7SnuhEzPztaKP7v43vtpfGHL4Ae1jv2/PADojzWxg9Wo15utj2GPZb1r1OvNbXffl937xtrfD3lI61oneVx87/2Bjwtgrat8g6Wgl0ejXm8+/YeXsnXzTZm5dDlJsnvfmEyGRB7lZmFYLvIol7WQR6UbLAWkPBr1evPRJ55Mknx/37ezdfNNefSJJ3Pq+FGZDIE8ym2pheGJ8fHmifHxZpK0vi4+Rv9YqJfLWsmjsg2WAlIejXq9+a2HDy5+bMvmJMm2u++75ngXVffXSvNgsJZbGP7wwIHcOzpaS5J7R0drxY/WczVcvbeahbo8em8tbZxUssFSQMrp7+dez+tTM3l9aiZJ8szE85k6ObHomNmLmqtB6SSPFk3vYKx2YdhqthT13uhFHveOjtbk0RtrbeOkkg1Wy0oKCL1XfH187oMPkyxk8szE8/nzmb8u+zwXVfdHt3loegejVwtDTVZv9HKhrslavbW4cVKpBqvbAkLvtXL43dNPJUlmLl3O3Acf5uyFf+bdZ4/m3WePto+duXS5sidIVXSTR3E1qOntj6Uu0u3FwlCT1Z1+5ZFosrrRzzzKoDIN1moLCL1TzOK733uw3TzNXLqcqZMT+dtHn+Qrn/9cnntsLGdfnmyfHA/t2pC55w7m/JEH8tCuDfLpkW7zoL+KufRzYaiod2YQeWiyOjeo82OYKnGj0esVkIsffZL99Y058thY8thYbrtrrx2TPmtl8YvDh/LIo4fajx/7yY/zwRtnc+SPJ9uPnX15MrfdtTdTV753s8ve6yaP5NOmd+7K18dO15vyWb2r56yWmUuXs/XK59aicON3xto/23b3fcnJCRn0mDzKZb3kUZkdrGIBmTo50f5YroBMnZxQyPtkena2Vizmj9xTz4M7/5sk+c2Fy3nk1xP57dm32581vP3VTR7JwnUNf/rsN3Ls9Mc5NPFW7dDEWzXnTO8U56wkdhaHTB7lsh7yqMxk2qjXm8UC8p9/z+SpMze075Nx5x2355VXX8udd9yewwf2a64GoFGvN4tZ7B0ZyeT8/KJMDh/Yn70jI3njq/doevtsJXlMzs+3JzS59Mdyc1aysLO482t3XvOc2+7a23EWrZeivnn//anVavK7jn7n0XJifLxZvLUGSxtUHsNUmYEmKy8gVQqiqlpbvXtHRpIkk/Pz2Z65bB/ZmCS5ddOmHJlZuFhRHv23kjxa5NI/V89ZSdrzVdL9nFVsrpJosDrUrzyKNFidG0Qew1SpwSYKetk06vXm7n1j7RNhe+aSJNtHNubWTZvyj3feqeSJUVWd5pE4PwZlqTmrldGZgz/oas46MT7ebDVXiQZrJfqRR5EGa2X6nccwVeYarKLd+8ay8+e/XNRc3bppU7uAtI7xLrXBeeXV19pft/JgeK6XR9UmqqpqzUGtOevN+XeTJKeOH83hA/szOT/fnrO6ba7oXD/yKPIOwpXpdx7DVrkBt1boyUIIrYt5N9cbSZJt27+chx9/Ibv3jeXU8aOVDKVqio3scnnIYXDkMVjdLOSK1791+vJHs9lc8vfYvVpsUHlcrdVc2b1abFh5lEElbtNQND07Wzt1/GgzWQjhL0m2br4prx7/WZLkgSd+muQFzdUATc/O1lp/nHO5PBgceQxOo15vXnx75XfCv3nLliTJr3709STJ5OPXZrJcQ1WkuVqsn3ksp7hrpblarFGvN0+fv5Dk0z/HtdRNjYt/TWLuuYM5duUdg93kUSaV/c8wumdP88y5c+1rTN7MjUnS7nZ37tiR8Zdequy/r2rkUS7yGJxui/pqaa6Wtpomq3j9YicLdM3V9RWbrKVc3XidP/JAjp3+OElWnEfZVG4Ha3TPnmtWdW/mxuzcsSNnzp1b8liFpH/kUS7yGLzp2dnazVu2NJNkUI2W5mp53ebROvbhW25Jsvz5UWyqvIvz+qZnZ2u7vvTFjl8mfGjXhuzcsSPJwmVAG549lqSa81VlBposXTw6VaVQqkIe5SKPcujkpb1uKeQrJ49yWm6+OnPuXLvBWk5V5qtKDLKomyJSlTCqSB7lIo9y6WVxV8xXTx7lstbnq8oM9GqdBFOlIKpOHuUij3Jp5fH7F1/s6HjFu7/kUS7mKwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgKX9D09SIJg6bw6NAAAAAElFTkSuQmCC");
+  --hero-attack2: url("data:image/png;base64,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");
+  --hero-hurt: url("data:image/png;base64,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");
+  --hero-death: url("data:image/png;base64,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");
+  /* Sprites Orc (monster) */
+  --monster-idle: url("data:image/png;base64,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");
+  --monster-attack: url("data:image/png;base64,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");
+  --monster-attack2: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAABkCAYAAABaQU4jAAAAAXNSR0IArs4c6QAACTNJREFUeJzt3V+IXGcZB+B3S4IgpYlNN6EndCdlTcBsFxobQdQ0Bo228aKlfxCbNCBtbG+KQtWilEhDsNYaKAgS0IKmrVXbSPSiBoKm09ggmDSFzaSQsjS7gS2kbExDLEiC48V4NrOT3c3M7Pw5Z/d5rrKT2eyX89tzvnfe+c43EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAtHq6PQDyoZAk5eqvR8bG/O4AwDQWdHsA5Mdr+16JQv/KiIgYGLy1rMjqHgUvQLYpsKjb4dPn4/DpoxERURp6W5HVZQpegOy6ptsDINsKSVIuJEn5yZ8/P+nxkeF3uzQiUodPn4+XXz8aL79+NEpDb1/R1WLu+MtLv5Qt5IwOFlc1uHRRHC+dmPTY8VKlg7Lp7vt1TjooLaIUvPPLnZu39aRF1p2btznfIAecqFxVIUnKg0sXxcJ190VERF/v4oiIuKP/unj0ez+y/qeD0iz673n4ir/71h2fjU133y+POay6k6XQgmzTweKq/j9hlwcPvRoL190Xox+ci7f2Ph/7wuLqTkuziD/+6oqCd/TdEzN8J3ONjhZkmxOTuqXdk6EzHyqsuqy2q/jW3spbhnKZ+6Zbj6XQgmxxQtKQQpKU13+qP4rvDE+azKdbYG3Cb5+ZCl55ZFcrslFktY5zhXbJ/S+Qk6Pzaif2QpKU+9dfim9u2xwREb3X3xgRET995mcxXFwgizaaquCVR3a1MpuZ7ixUaNXHuUI75XoN1kwnRxQTd7e1ycSarKWLIiLK/esvxefXf+aK533/ie/GI8XnOj28eWVkbKynWJVFRIQ8sim9XrU7m3V33BUR21ryb81lncqDxsylpkluCywnR/ekx36o+GFERCzvWxYRESdPnqw8YdXl527dvib27AjFbhtVF7xDZz6UR4a1MpvqrRtSleKKejlXsmWuNU1yW2BFODmyZs+OYxERsXX75a9vf3BJF0c0P9QWvCl5ZEftq/J2ZKO4ql8n8qAxc7FpkssCa7YnR/r9iq/mjIyN9UQxKe988etx8uTJOPXeaJx6bzQiIracPTvxvC1nz8ZouEh1ijyyqZC0/1xRXNWvE3nQnLnWNMnNQFO1J0dExBsvjMeWs2fjmue+FBER//3OX2P02yvjjRfGp7y7ylYDrZEWqv3rL8XyvmWx4ua+eGDd0/HbQz+YeM4D656OH+/ZPGUWtE71iw55ZE+7zpUL42emXK9y7ZKlsp2Ba1e2pHnc/uCSWHFzX1XTZE1EXG6a5C2L3Ay0WrMnR/Uu2LcMrI6djz008fw8hZYlaRYLb/wgIiL6Vn1i0t+PnvxXXHy/1/HtEHlkWyFJyq3KZrriKkKBVa9W5kFzZts0ybLcDLRWoxNJ9caMfb2L45aB1RER8bmbrvPxIk1K3zOPiBguVt5t3rDiXBw8tThuf3BJfOWrX47e62+MRzY95/h2gDyyLZ3ML77fO/FZkjf1D8Wb/yjGnh3HGspkpuIqQoFVj1bmwexcrWmyZ8ex2H9gf+46irkYZK1CkpTTEyLtQs00gUz1WXppgfWNL94WA4O35iawrKnOIqKSRzqpp+3dVatWxZNbfu8Yd4A8siud0L92108mHtu3e1dEVCaWevddulpxFaHAqker8qB1ajuKw8UFUfuiMU+ZXNPtATSqkCTlux99PI6XTsTxUuWz1zasOBdvvDA+sTBu6/Y1ExVxuhHj0JnKHVbp57bRGiNjYz07H3toUh4HTy2ODSvOTbyPPrFgkbaTR7Z94WMLY9/uXbFv964YeueZSZNH//pL0+4BFFEprOoprqjfbPKgtao7ik/88M8RcbnQrS608iSXdxGmrzIiKgEcLFZNINsr7cT+9ZciipXO1cQu13ufL/c9+nhEVN4aLPSv1L1qgZGxsZ59u3dNtHj7Ri7E8huujThV6ZZUHOveAOcZeWRPOnn8/T+Vr7esvRTx74gXj1Qmjo+/sySGilPfeNNoUaV7dXWzyWMqF8bPlB331kgbKIOfeiKuW/q3GC4ei8GlixrKIytyNdiIyomxdfuaeLP4zxguLogNK85FRMTyG66N65f1xVDpRBw8VelS1d4tWEiS8u5nn4q+latj0933R0S+2o1ZV0iS8nR5OM6dJ49sSdfILe9bNrGOpJAk5fTuqNrrVbPdKhN9fZrNo/r4TvUYzUmvV+n8HXF5DWnElfN5HuRmoNVqF7hffL+38gokYmIS+fXhj3oKyZU7v9oDq30+edvCcsT0eXR1cPOQPLKlevKe6vqTLmf4xR/2Nv0zTPT1ayaP9PjWFr+O++xUr72qvl6lHcV0/VXt565mXS4GOZV7N24sHymVovoVSMTl92zXDgzE3gMHcvv/yxt5ZIs8sufejRun7UjtPXCgpxXrq0z09Ws0j0P7/zTlhq6O+exNdb1aOzAQR0qlSftf5W0fy9ytwao9KWrDWN63LIZjfNJzTSTtI49skUf2zDSRpxRXndNMHoqr9pjpehURsXZgID56KyJiPApJUv70vZVdAwYPvRoR2d/VPdODq1XPiTEdk0jrySNb5JE99WTym9+9NOufY6KvT6N5TFdYRVy5FksGjan3enWkVIrdzz4V+4fPR0TE6AeVdaUXD72a+U5WrrZpaHYSMHm0hzyyRR7ZU8+xHRi8dVY/w8Rev0bzqOczHhVXzWnkutO3cvXlP/cujr7exdF/z8MxuHRRprfSyO0vRT3Vr4mjc+SRLfLInpkyabaLZWJv3mzyqF7sLoPZu9r16kipFK/teyUOnz4/6fF0o/GsdrEyOSiA+aSQJOXS0NsNfY+JvX1myqP2bUM5tF+ax8uvH514bOdjD2W2sEplenAA80UjRZZJvf2mykNx1T3VeYwMv5uLzxDO9OAA5pN6iiyTeufMlIccOq92vZUCC4CGTLdtg0m9O2wsSjNydRchwHww1QRuUu8exx4A5pAL42fKrdiElNaQBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADZ9D+PAySJ0C+/rgAAAABJRU5ErkJggg==");
+  --monster-hurt: url("data:image/png;base64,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");
+  --monster-death: url("data:image/png;base64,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");
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { min-height:100%; }
+body {
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  color:var(--text);
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(139,92,246,.22), transparent 32%),
+    radial-gradient(circle at 90% 20%, rgba(87,199,255,.12), transparent 30%),
+    linear-gradient(180deg, #05040a 0%, #120b20 40%, #07050c 100%);
+  min-height:100vh;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.2;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at center, black, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at center, black, transparent 75%);
+}
+button { font:inherit; }
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.app { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:18px; position:relative; }
+.screen { display:none; width:min(1080px,100%); }
+.screen.active { display:block; animation:fadeIn .35s ease both; }
+@keyframes fadeIn { from {opacity:0; transform:translateY(10px)} to {opacity:1; transform:none} }
+
+.panel {
+  border:4px solid #5d4633;
+  border-radius:24px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.05), transparent 16%),
+    linear-gradient(135deg, rgba(42,35,55,.97), rgba(16,12,26,.98));
+  box-shadow: 0 24px 80px rgba(0,0,0,.65), inset 0 0 0 2px rgba(255,255,255,.07), 0 0 0 2px #120c0b;
+  padding: clamp(18px, 4vw, 34px);
+  position:relative; overflow:hidden;
+}
+.panel::before {
+  content:""; position:absolute; inset:10px; border:1px dashed rgba(247,201,109,.18); border-radius:18px; pointer-events:none;
+}
+
+.title {
+  font-size:clamp(28px, 7vw, 60px); line-height:.95; letter-spacing:-2px; text-align:center;
+  color:#ffe7a3; text-shadow:0 4px 0 #4b260e, 0 0 22px rgba(247,201,109,.3);
+  margin-bottom:10px;
+}
+.subtitle { text-align:center; color:var(--muted); font-size:clamp(15px,3.8vw,20px); max-width:760px; margin:0 auto 20px; line-height:1.4; }
+
+.badge-row { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:18px 0 22px; }
+.badge { border:1px solid rgba(247,201,109,.35); background:rgba(247,201,109,.08); color:#ffe7a3; border-radius:999px; padding:8px 12px; font-size:13px; }
+
+/* ============================================
+   SELEÇÃO DE PERSONAGEM
+   ============================================ */
+.characters { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; margin:20px 0; }
+.card {
+  border:2px solid rgba(247,201,109,.32); border-radius:18px; padding:12px 8px; min-height:148px;
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.22)); color:var(--text);
+  cursor:pointer; position:relative; transition:.18s ease; overflow:hidden;
+}
+.card:hover, .card.selected {
+  transform:translateY(-4px);
+  border-color:var(--card);
+  box-shadow:0 0 0 2px rgba(255,255,255,.04), 0 12px 30px rgba(0,0,0,.28),
+             0 0 28px color-mix(in srgb, var(--card), transparent 55%);
+}
+.card.selected::after { content:"✓"; position:absolute; top:8px; right:10px; color:var(--card); font-weight:900; font-size:22px; }
+
+.mini-sprite {
+  width:100px; height:100px;
+  background-image:var(--hero-idle); background-repeat:no-repeat;
+  animation:idle6 .8s steps(6) infinite;
+  image-rendering:pixelated;
+  margin:-6px auto 0;
+  filter: drop-shadow(0 0 10px var(--card, transparent));
+}
+.card-name { text-align:center; font-weight:900; color:#fff7dd; font-size:17px; margin-top:4px; }
+.card-role { text-align:center; color:var(--muted); font-size:11px; margin-top:3px; line-height:1.3; }
+
+.actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px; }
+.btn {
+  border:0; cursor:pointer; border-radius:16px; padding:14px 18px; color:#1b1021; font-weight:900;
+  background:linear-gradient(180deg, #ffe7a3, #f7b84b); box-shadow:0 7px 0 #7c4715, 0 14px 26px rgba(0,0,0,.35);
+  transition:.12s ease; min-width:180px; font-size:15px;
+}
+.btn:hover { transform:translateY(-2px); }
+.btn:active { transform:translateY(4px); box-shadow:0 3px 0 #7c4715, 0 8px 16px rgba(0,0,0,.35); }
+.btn.secondary { background:linear-gradient(180deg, #d7c6ff, #8b5cf6); color:white; box-shadow:0 7px 0 #4d2d93, 0 14px 26px rgba(0,0,0,.35); }
+.btn.ghost { background:rgba(255,255,255,.06); color:#ffe7a3; border:1px solid rgba(247,201,109,.35); box-shadow:none; min-width:auto; }
+.btn:disabled { opacity:.45; cursor:not-allowed; transform:none; filter:grayscale(1); }
+.small-note { color:var(--muted); text-align:center; font-size:13px; margin-top:10px; }
+
+/* ============================================
+   HUD do jogo
+   ============================================ */
+.hud { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; margin-bottom:14px; }
+.hud-box { border:2px solid rgba(255,255,255,.12); border-radius:14px; background:rgba(0,0,0,.28); padding:10px 12px; }
+.hud-label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+.hud-value { color:#fff7dd; font-weight:900; font-size:17px; }
+.hearts { display:flex; gap:4px; justify-content:flex-end; font-size:22px; line-height:1; }
+.heart.off { filter:grayscale(1); opacity:.25; }
+.progress { height:12px; border-radius:999px; overflow:hidden; background:#07050c; border:1px solid rgba(255,255,255,.15); margin:10px 0 16px; }
+.progress-fill { height:100%; width:0%; background:linear-gradient(90deg, var(--ok), var(--gold), var(--danger)); transition:.4s ease; }
+
+/* ============================================
+   DUNGEON SCENE
+   ============================================ */
+.dungeon {
+  min-height:320px; border-radius:22px; border:3px solid #2c2538; position:relative; overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(247,201,109,.12), transparent 16%),
+    radial-gradient(circle at 15% 38%, rgba(255,103,64,.18), transparent 12%),
+    radial-gradient(circle at 85% 38%, rgba(255,103,64,.18), transparent 12%),
+    linear-gradient(180deg, #19142b 0 46%, #0c0a12 46% 52%, #25222e 52% 100%);
+  box-shadow: inset 0 -70px 90px rgba(0,0,0,.45), inset 0 40px 80px rgba(255,255,255,.03);
+}
+.dungeon::before {
+  content:""; position:absolute; inset:0; opacity:.35;
+  background-image:
+    linear-gradient(90deg, transparent 0 18%, rgba(255,255,255,.08) 18% 19%, transparent 19% 39%, rgba(255,255,255,.06) 39% 40%, transparent 40% 64%, rgba(255,255,255,.06) 64% 65%, transparent 65%),
+    linear-gradient(rgba(255,255,255,.08) 2px, transparent 2px);
+  background-size:180px 82px, 100% 82px;
+}
+
+/* Tochas animadas */
+.torch { position:absolute; top:82px; width:18px; height:40px; border-radius:10px; background:#5a3219; box-shadow:0 0 0 2px #21120d; z-index:1; }
+.torch.left { left:8%; } .torch.right { right:8%; }
+.torch::before {
+  content:""; position:absolute; left:50%; top:-28px; width:34px; height:42px; transform:translateX(-50%);
+  border-radius:50% 50% 45% 45%;
+  background:radial-gradient(circle, #fff6a5 0 18%, #ffbe4e 19% 45%, #f04d2e 46% 70%, transparent 72%);
+  filter:blur(.2px); animation:flame .12s infinite alternate;
+}
+@keyframes flame {
+  from { transform:translateX(-50%) scale(.92) rotate(-3deg); }
+  to { transform:translateX(-50%) scale(1.08) rotate(4deg); }
+}
+
+/* Combatentes */
+.combatants {
+  position:absolute; left:0; right:0; bottom:48px;
+  display:flex; align-items:flex-end; justify-content:space-between;
+  padding:0 clamp(20px, 10vw, 120px); z-index:2;
+}
+.side { display:flex; flex-direction:column; align-items:center; min-width:120px; position:relative; }
+.nameplate {
+  margin-bottom:10px; border:1px solid rgba(247,201,109,.38);
+  background:rgba(0,0,0,.55); border-radius:999px; padding:6px 12px;
+  font-size:13px; color:#ffe7a3; text-align:center; white-space:nowrap;
+  max-width:200px; overflow:hidden; text-overflow:ellipsis;
+}
+
+.sprite-wrap { width:100px; height:100px; position:relative; display:flex; align-items:flex-end; justify-content:center; }
+.sprite-wrap::after {
+  content:""; position:absolute; bottom:4px; width:80px; height:14px;
+  background:rgba(0,0,0,.5); border-radius:50%; filter:blur(3px);
+}
+.sprite {
+  width:100px; height:100px;
+  background-repeat:no-repeat;
+  image-rendering:pixelated;
+  position:relative; z-index:2;
+  transform-origin:bottom center;
+}
+
+/* Hero (Soldier) - tint via filter pelos personagens */
+.hero-sprite {
+  background-image:var(--hero-idle);
+  animation:idle6 .85s steps(6) infinite;
+  transform:scale(2.2);
+  filter:drop-shadow(0 0 14px var(--heroAura)) drop-shadow(0 0 6px var(--heroAura));
+}
+
+/* Monster (Orc) - flipped + tinted por monstro */
+.monster-sprite {
+  background-image:var(--monster-idle);
+  animation:idle6 .85s steps(6) infinite;
+  transform:scaleX(-1) scale(2.2);
+  filter:hue-rotate(var(--monsterTint)) drop-shadow(0 0 12px rgba(255,89,100,.42));
+}
+.monster-sprite.boss {
+  transform:scaleX(-1) scale(2.8);
+  filter:hue-rotate(var(--monsterTint)) drop-shadow(0 0 18px var(--gold)) drop-shadow(0 0 10px var(--danger));
+}
+
+/* Animações de sprite */
+@keyframes idle6 { from { background-position-x:0; } to { background-position-x:-600px; } }
+@keyframes frames4 { from { background-position-x:0; } to { background-position-x:-400px; } }
+@keyframes frames6 { from { background-position-x:0; } to { background-position-x:-600px; } }
+
+/* Lunge / Attack movements */
+.hero-wrap.attack { animation:heroLunge .65s ease; }
+@keyframes heroLunge { 0%,100%{ transform:translateX(0); } 46%{ transform:translateX(80px); } }
+.hero-sprite.attack { background-image:var(--hero-attack); animation:frames6 .65s steps(6) 1; }
+.hero-sprite.hurt { background-image:var(--hero-hurt); animation:frames4 .55s steps(4) 1; }
+.hero-sprite.dead { background-image:var(--hero-death); animation:frames4 .8s steps(4) 1 forwards; }
+
+.monster-wrap.attack { animation:monsterLunge .65s ease; }
+@keyframes monsterLunge { 0%,100%{ transform:translateX(0); } 46%{ transform:translateX(-80px); } }
+.monster-sprite.attack { background-image:var(--monster-attack); animation:frames6 .65s steps(6) 1; }
+.monster-sprite.hurt { background-image:var(--monster-hurt); animation:frames4 .5s steps(4) 1; }
+.monster-sprite.dead { background-image:var(--monster-death); animation:frames4 .7s steps(4) 1 forwards; }
+
+/* Efeitos de hit */
+.hit-effect { position:absolute; width:100px; height:100px; border-radius:50%; pointer-events:none; opacity:0; z-index:5; }
+.hit-effect.show { animation:hit .55s ease; }
+.hit-effect.hero-hit { left:22%; bottom:118px; background:radial-gradient(circle, rgba(255,255,255,.95), rgba(255,89,100,.7) 35%, transparent 68%); }
+.hit-effect.monster-hit { right:22%; bottom:118px; background:radial-gradient(circle, rgba(255,255,255,.95), rgba(117,245,155,.72) 35%, transparent 68%); }
+@keyframes hit { 0%{ transform:scale(.2); opacity:0; } 30%{ opacity:1; } 100%{ transform:scale(1.7); opacity:0; } }
+
+/* Damage numbers flutuantes */
+.damage-num {
+  position:absolute; font-weight:900; font-size:28px;
+  pointer-events:none; z-index:6;
+  text-shadow:0 3px 0 rgba(0,0,0,.7), 0 0 14px currentColor;
+  animation:floatUp 1.1s ease-out forwards;
+}
+.damage-num.dmg-hero { color:var(--danger); }
+.damage-num.dmg-monster { color:var(--ok); }
+@keyframes floatUp {
+  0% { transform:translateY(0) scale(0.5); opacity:0; }
+  20% { transform:translateY(-10px) scale(1.4); opacity:1; }
+  100% { transform:translateY(-80px) scale(1); opacity:0; }
+}
+
+/* Screen shake */
+.shake { animation:shake .34s linear; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-7px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+
+/* ============================================
+   QUESTÃO
+   ============================================ */
+.question-box { margin-top:16px; display:grid; grid-template-columns:1fr; gap:12px; }
+.question { border:2px solid rgba(247,201,109,.3); background:rgba(0,0,0,.34); border-radius:18px; padding:16px; }
+.question .kicker { color:var(--gold); font-weight:900; margin-bottom:8px; font-size:13px; text-transform:uppercase; letter-spacing:.08em; }
+.question h2 { font-size:clamp(17px, 4.2vw, 24px); line-height:1.25; font-weight:700; }
+.answers { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:14px; }
+.answer { border:2px solid rgba(255,255,255,.12); border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,.26)); color:var(--text); padding:12px; text-align:left; cursor:pointer; display:flex; gap:10px; align-items:flex-start; min-height:58px; font-size:14px; line-height:1.35; }
+.answer:hover:not(:disabled) { border-color:rgba(247,201,109,.7); transform:translateY(-2px); }
+.answer:disabled { cursor:default; opacity:.82; }
+.answer.correct { border-color:var(--ok); background:rgba(117,245,155,.15); box-shadow:0 0 22px rgba(117,245,155,.25); }
+.answer.wrong { border-color:var(--danger); background:rgba(255,89,100,.18); }
+.letter { flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:8px; color:#1b1021; background:#ffe7a3; font-weight:900; font-size:13px; }
+
+.explain { display:none; border-left:4px solid var(--gold); border-radius:12px; background:rgba(247,201,109,.09); padding:12px 14px; color:#fff3d3; line-height:1.45; font-size:14px; }
+.explain.show { display:block; animation:fadeIn .28s ease both; }
+.feedback { min-height:24px; text-align:center; font-weight:900; color:#ffe7a3; margin-top:10px; font-size:14px; }
+
+/* ============================================
+   RESULTADO
+   ============================================ */
+.final-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:18px; align-items:start; }
+.score-big { font-size:clamp(44px, 12vw, 84px); color:#ffe7a3; text-align:center; text-shadow:0 5px 0 #4b260e; font-weight:900; }
+.result-card { border:2px solid rgba(247,201,109,.3); border-radius:18px; background:rgba(0,0,0,.25); padding:18px; }
+.review { max-height:400px; overflow:auto; padding-right:6px; display:grid; gap:10px; }
+.review::-webkit-scrollbar { width:8px; } .review::-webkit-scrollbar-track { background:rgba(0,0,0,.3); border-radius:4px; } .review::-webkit-scrollbar-thumb { background:var(--gold2); border-radius:4px; }
+.review-item { border:1px solid rgba(255,255,255,.12); border-radius:14px; background:rgba(255,255,255,.05); padding:12px; font-size:13px; line-height:1.4; }
+.review-item strong { color:#ffe7a3; }
+
+.toast { position:fixed; left:50%; bottom:18px; transform:translateX(-50%) translateY(30px); opacity:0; pointer-events:none; z-index:20; background:#100c18; border:2px solid rgba(247,201,109,.55); color:#ffe7a3; padding:12px 16px; border-radius:999px; box-shadow:0 15px 40px rgba(0,0,0,.5); transition:.25s ease; text-align:center; max-width:92vw; font-size:14px; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ============================================
+   MOBILE
+   ============================================ */
+@media (max-width:760px) {
+  .app { padding:10px; align-items:flex-start; }
+  .panel { border-radius:18px; padding:16px; }
+  .characters { grid-template-columns:repeat(2, 1fr); }
+  .card:last-child { grid-column:1/-1; max-width:210px; justify-self:center; width:100%; }
+  .hud { grid-template-columns:1fr 1fr; }
+  .hud-box.center { grid-column:1/-1; order:-1; }
+  .hearts { justify-content:flex-start; }
+  .dungeon { min-height:280px; }
+  .combatants { padding:0 18px; bottom:44px; }
+  .hero-sprite { transform:scale(1.7); }
+  .monster-sprite { transform:scaleX(-1) scale(1.8); }
+  .monster-sprite.boss { transform:scaleX(-1) scale(2.2); }
+  .sprite-wrap { width:96px; height:100px; }
+  .nameplate { font-size:11px; max-width:130px; }
+  .hero-wrap.attack { animation:heroLungeMobile .65s ease; }
+  .monster-wrap.attack { animation:monsterLungeMobile .65s ease; }
+  @keyframes heroLungeMobile { 0%,100%{ transform:translateX(0); } 46%{ transform:translateX(42px); } }
+  @keyframes monsterLungeMobile { 0%,100%{ transform:translateX(0); } 46%{ transform:translateX(-42px); } }
+  .answers { grid-template-columns:1fr; }
+  .final-grid { grid-template-columns:1fr; }
+  .btn { width:100%; min-width:0; font-size:14px; padding:12px 16px; }
+  .actions { gap:10px; }
+  .damage-num { font-size:22px; }
+}
+
+
+/* ============================================
+   AJUSTES DE RESPONSIVIDADE E SOBREPOSIÇÃO
+   - Reserva espaço real para sprites ampliados.
+   - Mantém plaquinhas de nomes sempre acima/fora dos personagens.
+   - Otimiza toque, largura e leitura em celulares.
+   ============================================ */
+html { min-height:100%; overflow-x:hidden; }
+body { min-height:100svh; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+button, .card, .answer { touch-action:manipulation; }
+.app { width:100%; min-height:100svh; padding:max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+.screen, .panel { width:100%; }
+.panel { max-width:1080px; margin-inline:auto; }
+.characters, .hud, .answers, .final-grid { min-width:0; }
+.card, .hud-box, .answer, .result-card { min-width:0; }
+
+/* Seleção: evita textos estourando nos cards */
+.card { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:2px; }
+.card-name, .card-role { width:100%; overflow-wrap:anywhere; }
+.card-name { line-height:1.1; }
+.card-role { min-height:2.6em; display:flex; align-items:flex-start; justify-content:center; }
+.mini-sprite { flex:0 0 auto; }
+
+/* Combate: o wrap passa a reservar a altura visual do sprite escalado. */
+.dungeon { min-height:390px; }
+.combatants {
+  bottom:24px;
+  align-items:flex-end;
+  gap:clamp(8px, 3vw, 36px);
+  padding-inline:clamp(28px, 11vw, 130px);
+}
+.side {
+  min-width:clamp(132px, 22vw, 230px);
+  max-width:42%;
+  gap:8px;
+  isolation:isolate;
+}
+.nameplate {
+  position:relative;
+  z-index:10;
+  margin-bottom:0;
+  min-height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  max-width:min(230px, 38vw);
+  white-space:normal;
+  line-height:1.08;
+  overflow:visible;
+  text-overflow:clip;
+  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08);
+  backdrop-filter:blur(3px);
+}
+.sprite-wrap {
+  width:112px;
+  height:238px;
+  overflow:visible;
+  flex:0 0 auto;
+  margin-top:0;
+  z-index:2;
+}
+.side:nth-child(2) .sprite-wrap { height:270px; }
+.sprite-wrap::after { bottom:10px; z-index:0; }
+.sprite { position:absolute; left:50%; bottom:0; translate:-50% 0; }
+.hero-wrap.attack, .monster-wrap.attack { z-index:3; }
+.hero-sprite, .monster-sprite { z-index:2; }
+.hit-effect.hero-hit { left:20%; bottom:145px; }
+.hit-effect.monster-hit { right:20%; bottom:145px; }
+
+@media (max-width:900px) and (min-width:761px) {
+  .combatants { padding-inline:clamp(20px, 7vw, 72px); }
+  .side { min-width:150px; }
+  .nameplate { max-width:34vw; }
+}
+
+@media (max-width:760px) {
+  body { min-height:100svh; }
+  .app {
+    min-height:100svh;
+    padding:max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  .panel { padding:14px 12px; border-width:3px; border-radius:18px; }
+  .panel::before { inset:7px; border-radius:14px; }
+  .title { letter-spacing:-1px; margin-bottom:8px; }
+  .subtitle { margin-bottom:14px; }
+  .badge-row { gap:8px; margin:14px 0 16px; }
+  .badge { padding:7px 10px; font-size:12px; }
+
+  .characters { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin:14px 0; }
+  .card { min-height:164px; padding:10px 8px 9px; border-radius:16px; }
+  .card:hover, .card.selected { transform:none; }
+  .card.selected::after { top:6px; right:8px; font-size:20px; }
+  .mini-sprite { width:96px; height:90px; margin:-7px auto 0; transform:scale(.92); transform-origin:bottom center; }
+  .card-name { font-size:clamp(14px, 4.5vw, 17px); margin-top:2px; }
+  .card-role { font-size:11px; line-height:1.18; min-height:2.4em; }
+  .card:last-child { max-width:none; width:100%; }
+
+  .hud { gap:8px; margin-bottom:10px; }
+  .hud-box { padding:9px 10px; border-radius:12px; }
+  .hud-value { font-size:15px; overflow-wrap:anywhere; }
+  .hearts { font-size:20px; gap:2px; flex-wrap:wrap; }
+  .progress { margin:8px 0 12px; height:10px; }
+
+  .dungeon { min-height:318px; border-radius:18px; }
+  .torch { top:72px; transform:scale(.82); }
+  .torch.left { left:7%; } .torch.right { right:7%; }
+  .combatants {
+    padding-inline:8px;
+    bottom:12px;
+    gap:4px;
+  }
+  .side {
+    min-width:0;
+    width:calc(50% - 2px);
+    max-width:50%;
+    gap:5px;
+  }
+  .nameplate {
+    width:auto;
+    max-width:calc(100vw - 210px);
+    min-width:104px;
+    min-height:30px;
+    padding:5px 8px;
+    font-size:clamp(10px, 3.15vw, 12px);
+    line-height:1.05;
+    border-radius:14px;
+  }
+  .sprite-wrap {
+    width:88px;
+    height:158px;
+  }
+  .side:nth-child(2) .sprite-wrap { height:168px; }
+  .sprite-wrap::after { width:66px; height:12px; bottom:6px; }
+  .hero-sprite { transform:scale(1.52); }
+  .monster-sprite { transform:scaleX(-1) scale(1.54); }
+  .monster-sprite.boss { transform:scaleX(-1) scale(1.78); }
+  .hit-effect { width:78px; height:78px; }
+  .hit-effect.hero-hit { left:12%; bottom:118px; }
+  .hit-effect.monster-hit { right:12%; bottom:118px; }
+  .hero-wrap.attack { animation:heroLungeMobileSafe .65s ease; }
+  .monster-wrap.attack { animation:monsterLungeMobileSafe .65s ease; }
+  @keyframes heroLungeMobileSafe { 0%,100%{ transform:translateX(0); } 46%{ transform:translateX(32px); } }
+  @keyframes monsterLungeMobileSafe { 0%,100%{ transform:translateX(0); } 46%{ transform:translateX(-32px); } }
+
+  .question-box { margin-top:12px; gap:10px; }
+  .question { padding:13px; border-radius:16px; }
+  .answers { gap:9px; }
+  .answer { min-height:54px; padding:11px; border-radius:14px; font-size:13.5px; }
+  .letter { flex-basis:26px; width:26px; height:26px; }
+  .explain { font-size:13.5px; }
+  .feedback { font-size:13.5px; }
+  .actions { margin-top:16px; }
+  .btn { min-height:46px; border-radius:14px; }
+  .review { max-height:52svh; }
+}
+
+@media (max-width:420px) {
+  .panel { padding:12px 10px; }
+  .badge-row { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .badge { text-align:center; }
+  .characters { gap:8px; }
+  .card { min-height:156px; padding-inline:6px; }
+  .mini-sprite { width:88px; height:84px; transform:scale(.86); }
+  .card-role { font-size:10.5px; }
+  .dungeon { min-height:300px; }
+  .combatants { padding-inline:2px; bottom:10px; }
+  .nameplate {
+    min-width:96px;
+    max-width:46vw;
+    padding:5px 7px;
+    font-size:10.5px;
+  }
+  .sprite-wrap { width:78px; height:145px; }
+  .side:nth-child(2) .sprite-wrap { height:154px; }
+  .hero-sprite { transform:scale(1.35); }
+  .monster-sprite { transform:scaleX(-1) scale(1.38); }
+  .monster-sprite.boss { transform:scaleX(-1) scale(1.55); }
+  .hero-wrap.attack { animation:heroLungeTiny .65s ease; }
+  .monster-wrap.attack { animation:monsterLungeTiny .65s ease; }
+  @keyframes heroLungeTiny { 0%,100%{ transform:translateX(0); } 46%{ transform:translateX(22px); } }
+  @keyframes monsterLungeTiny { 0%,100%{ transform:translateX(0); } 46%{ transform:translateX(-22px); } }
+  .hit-effect.hero-hit { left:9%; bottom:105px; }
+  .hit-effect.monster-hit { right:9%; bottom:105px; }
+}
+
+@media (max-width:360px) {
+  .title { font-size:26px; }
+  .subtitle { font-size:14px; }
+  .card { min-height:148px; }
+  .mini-sprite { width:80px; height:78px; transform:scale(.8); }
+  .card-name { font-size:14px; }
+  .dungeon { min-height:286px; }
+  .nameplate { min-width:88px; font-size:10px; }
+  .sprite-wrap { width:72px; height:136px; }
+  .side:nth-child(2) .sprite-wrap { height:145px; }
+  .hero-sprite { transform:scale(1.24); }
+  .monster-sprite { transform:scaleX(-1) scale(1.26); }
+  .monster-sprite.boss { transform:scaleX(-1) scale(1.42); }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============================================
+       TELA 1: SELEÇÃO DE PERSONAGEM
+       ============================================ -->
+  <main id="start" class="screen active">
+    <section class="panel">
+      <h1 class="title">Dungeon da Qualidade</h1>
+      <p class="subtitle">Escolha seu herói, enfrente os monstros de Gestão e revise para a prova. Acertou: você ataca. Errou: o monstro contra-ataca. 5 vidas, 30 salas.</p>
+      <div class="badge-row">
+        <span class="badge">⚔️ Quiz + RPG</span>
+        <span class="badge">❤️ 5 vidas</span>
+        <span class="badge">👹 30 monstros temáticos</span>
+        <span class="badge">👑 Boss final</span>
+        <span class="badge">📚 Revisão completa</span>
+      </div>
+      <div id="characters" class="characters"></div>
+      <div class="actions">
+        <button id="btnQuick" class="btn">Dungeon Rápida (15)</button>
+        <button id="btnFull" class="btn secondary">Treino Completo (30)</button>
+      </div>
+      <p class="small-note">Rápida sorteia 15 perguntas. Completo usa as 30 e termina com boss.</p>
+    </section>
+  </main>
+
+  <!-- ============================================
+       TELA 2: COMBATE
+       ============================================ -->
+  <main id="game" class="screen">
+    <section class="panel">
+      <div class="hud">
+        <div class="hud-box">
+          <div class="hud-label">Herói</div>
+          <div id="heroNameHud" class="hud-value">---</div>
+        </div>
+        <div class="hud-box center" style="text-align:center">
+          <div class="hud-label">Sala</div>
+          <div id="roomHud" class="hud-value">1/30</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Vidas</div>
+          <div id="hearts" class="hearts"></div>
+        </div>
+      </div>
+      <div class="progress"><div id="progressFill" class="progress-fill"></div></div>
+
+      <div id="dungeon" class="dungeon">
+        <div class="torch left"></div><div class="torch right"></div>
+        <div class="combatants">
+          <div class="side">
+            <div id="heroPlate" class="nameplate">Herói</div>
+            <div id="heroWrap" class="sprite-wrap hero-wrap"><div id="heroSprite" class="sprite hero-sprite"></div></div>
+          </div>
+          <div class="side">
+            <div id="monsterPlate" class="nameplate">Monstro</div>
+            <div id="monsterWrap" class="sprite-wrap monster-wrap"><div id="monsterSprite" class="sprite monster-sprite"></div></div>
+          </div>
+        </div>
+        <div id="monsterHit" class="hit-effect monster-hit"></div>
+        <div id="heroHit" class="hit-effect hero-hit"></div>
+      </div>
+
+      <div class="question-box">
+        <div class="question">
+          <div id="questionKicker" class="kicker">Sala 1</div>
+          <h2 id="questionText"></h2>
+          <div id="answers" class="answers"></div>
+        </div>
+        <div id="feedback" class="feedback"></div>
+        <div id="explain" class="explain"></div>
+        <div class="actions">
+          <button id="btnNext" class="btn" style="display:none">Próxima Sala ►</button>
+          <button id="btnQuit" class="btn ghost">⌂ Desistir</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       TELA 3: RESULTADO
+       ============================================ -->
+  <main id="end" class="screen">
+    <section class="panel">
+      <h1 id="endTitle" class="title">Resultado</h1>
+      <div class="final-grid">
+        <div class="result-card">
+          <div id="scoreFinal" class="score-big">0</div>
+          <p id="summaryFinal" class="subtitle" style="margin-bottom:0"></p>
+          <div class="actions">
+            <button id="btnAgain" class="btn">Jogar Novamente</button>
+            <button id="btnShare" class="btn secondary">⚐ Compartilhar</button>
+            <button id="btnHome" class="btn ghost">⌂ Trocar Herói</button>
+          </div>
+        </div>
+        <div class="result-card">
+          <h2 style="margin-bottom:12px;color:#ffe7a3;font-size:20px">Revisão das respostas</h2>
+          <div id="review" class="review"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+// ============================================
+// BANCO DE PERGUNTAS - Material da Profa. Mariana Lyrio
+// Cada pergunta tem um monstro temático associado
+// ============================================
+const BANCO_PERGUNTAS = [
+  {
+    pergunta: "Segundo o material, quais são as três modalidades de qualidade que devem ser consideradas no desenvolvimento de produtos?",
+    alternativas: ["Produto, processo e projeto", "Cliente, fornecedor e empresa", "Custo, prazo e escopo", "Insumo, transformação e saída"],
+    correta: 0,
+    explicacao: "Para entender o que é um produto de alta qualidade, é preciso considerar três modalidades: qualidade de produto, qualidade de processo e qualidade de projeto.",
+    monstro: { nome: "Espectro das Três Faces", tint: 280 }
+  },
+  {
+    pergunta: "Para Freeman (1982), a inovação resulta da combinação entre quais dois elementos?",
+    alternativas: ["Oportunidades de mercado e capacidades tecnológicas", "Marketing e vendas", "Engenharia e produção", "Lucro e investimento"],
+    correta: 0,
+    explicacao: "Freeman (1982) afirma que a inovação nasce da combinação entre oportunidades de mercado e capacidades tecnológicas, exigindo forte integração organizacional.",
+    monstro: { nome: "Goblin da Desconexão", tint: 90 }
+  },
+  {
+    pergunta: "Cooper (1983) propôs o sistema Stage-Gate, inspirado em práticas de qual contexto?",
+    alternativas: ["Programas espaciais da NASA nos anos 1960", "Indústria automotiva japonesa", "Bancos de investimento norte-americanos", "Fábricas têxteis europeias"],
+    correta: 0,
+    explicacao: "O Stage-Gate de Cooper (1983) foi inspirado em práticas de engenharia empregadas em grandes projetos, como os programas espaciais da NASA nos anos 1960.",
+    monstro: { nome: "Guardião do Gate", tint: 210 }
+  },
+  {
+    pergunta: "No modelo Stage-Gate, como se comportam risco e investimento ao longo das etapas?",
+    alternativas: ["Risco cai a cada gate enquanto investimento sobe", "Risco e investimento sobem juntos", "Risco e investimento caem juntos", "Risco sobe e investimento cai"],
+    correta: 0,
+    explicacao: "Nas fases iniciais o risco é alto com baixo investimento. Conforme as incertezas se reduzem a cada gate, os investimentos aumentam gradualmente.",
+    monstro: { nome: "Demônio do Risco Cego", tint: 0 }
+  },
+  {
+    pergunta: "Segundo o material, qual tipo de risco costuma ser MAIOR no desenvolvimento de produtos?",
+    alternativas: ["Risco de mercado", "Risco técnico", "Risco financeiro", "Risco regulatório"],
+    correta: 0,
+    explicacao: "O risco de mercado costuma ser maior do que o risco técnico. A pergunta-chave moderna não é 'conseguimos construir?' mas 'alguém vai querer comprar?'.",
+    monstro: { nome: "Quimera do Mercado", tint: 320 }
+  },
+  {
+    pergunta: "O instrumento que formaliza objetivos, responsabilidades e métricas de desempenho de uma equipe de projeto é conhecido como:",
+    alternativas: ["Contract book", "Balanced scorecard", "Business case", "Charter ágil"],
+    correta: 0,
+    explicacao: "O contract book formaliza objetivos, responsabilidades e métricas de desempenho, reduzindo a incerteza na execução do projeto.",
+    monstro: { nome: "Espectro do Acordo Quebrado", tint: 250 }
+  },
+  {
+    pergunta: "As revisões de projeto (gates) têm três funções principais. Qual NÃO é uma delas?",
+    alternativas: ["Substituir o líder do projeto a cada fase", "Avaliar se os objetivos da etapa foram atingidos", "Decidir sobre a continuidade do projeto", "Definir metas e planos para a próxima fase"],
+    correta: 0,
+    explicacao: "As revisões servem para avaliar objetivos, decidir continuidade e definir metas futuras. Trocar liderança não é função das revisões.",
+    monstro: { nome: "Tirano do Atalho", tint: 30 }
+  },
+  {
+    pergunta: "No caso TechHome (geladeira inteligente), o produto foi descontinuado em um ano. Qual o principal tipo de risco que se concretizou?",
+    alternativas: ["Risco de mercado", "Risco técnico", "Risco operacional", "Risco financeiro"],
+    correta: 0,
+    explicacao: "O produto não foi aceito pelo público, caracterizando risco de mercado. O projeto foi iniciado por 'tendência' sem definição clara de público-alvo.",
+    monstro: { nome: "Ogro do Lançamento Falho", tint: 340 }
+  },
+  {
+    pergunta: "Os custos da qualidade se dividem em duas macrocategorias. Quais?",
+    alternativas: ["Custos de controle e custos das falhas", "Custos diretos e custos indiretos", "Custos fixos e custos variáveis", "Custos operacionais e custos administrativos"],
+    correta: 0,
+    explicacao: "Os custos da qualidade se dividem em custos de controle (prevenção e avaliação) e custos das falhas (falhas internas e externas).",
+    monstro: { nome: "Vampiro do Custo Oculto", tint: 0 }
+  },
+  {
+    pergunta: "Treinamento de pessoal, planejamento e design do processo são exemplos de qual categoria de custo?",
+    alternativas: ["Custos de prevenção", "Custos de avaliação", "Custos de falhas internas", "Custos de falhas externas"],
+    correta: 0,
+    explicacao: "Custos de prevenção são ações prévias para evitar o erro: planejamento, treinamento e design do processo entram nessa categoria.",
+    monstro: { nome: "Espreitador do Desleixo", tint: 200 }
+  },
+  {
+    pergunta: "A adoção do Controle Estatístico do Processo (CEP) e auditorias da qualidade caracteriza qual categoria de custo?",
+    alternativas: ["Custos de avaliação", "Custos de prevenção", "Custos de falhas internas", "Custos de falhas externas"],
+    correta: 0,
+    explicacao: "CEP, inspeções, testes e auditorias são monitoramento ativo: caracterizam custos de avaliação, voltados especificamente para o controle de qualidade.",
+    monstro: { nome: "Espião dos Defeitos", tint: 180 }
+  },
+  {
+    pergunta: "Refugo, retrabalho e perda de tempo de máquina durante a produção representam:",
+    alternativas: ["Custos de falhas internas", "Custos de falhas externas", "Custos de prevenção", "Custos de avaliação"],
+    correta: 0,
+    explicacao: "Erros detectados internamente, antes do produto chegar ao cliente, são custos de falhas internas: peças refugadas, retrabalho e tempo perdido.",
+    monstro: { nome: "Gárgula do Refugo", tint: 60 }
+  },
+  {
+    pergunta: "Garantias acionadas, devoluções e processos judiciais são exemplos de:",
+    alternativas: ["Custos de falhas externas", "Custos de falhas internas", "Custos de avaliação", "Custos de prevenção"],
+    correta: 0,
+    explicacao: "Quando o defeito chega ao consumidor (após a entrega), os custos são de falhas externas: o pior cenário, pois afeta confiança e imagem.",
+    monstro: { nome: "Lord Devolução", tint: 340 }
+  },
+  {
+    pergunta: "Clientes que retornam ao caixa do supermercado para corrigir cobranças erradas representam:",
+    alternativas: ["Custo de falha externa", "Custo de falha interna", "Custo de avaliação", "Custo de prevenção"],
+    correta: 0,
+    explicacao: "O cliente já foi afetado pelo erro após o atendimento, caracterizando falha externa. O erro saiu da operação e chegou ao consumidor.",
+    monstro: { nome: "Hidra da Reclamação", tint: 350 }
+  },
+  {
+    pergunta: "Segundo o iceberg dos custos da qualidade, os custos visíveis representam aproximadamente:",
+    alternativas: ["10 a 15%", "30 a 40%", "50 a 60%", "70 a 80%"],
+    correta: 0,
+    explicacao: "Apenas 10 a 15% dos custos da qualidade são visíveis. A maior parte fica submersa: perda de vendas, danos à marca, baixo moral, custo de oportunidade.",
+    monstro: { nome: "Leviatã das Falhas Ocultas", tint: 220 }
+  },
+  {
+    pergunta: "A relação entre custos de controle e custos de falhas é:",
+    alternativas: ["Inversamente proporcional", "Diretamente proporcional", "Sem relação", "Sempre equivalente"],
+    correta: 0,
+    explicacao: "Quanto mais se investe em prevenção e controle, menos ocorrem falhas. Cada Real investido em controle elimina múltiplos Reais em falhas.",
+    monstro: { nome: "Gêmeo Espelhado", tint: 160 }
+  },
+  {
+    pergunta: "Qual empresa foi pioneira na introdução das técnicas de controle e redução dos 7 desperdícios?",
+    alternativas: ["Toyota", "Ford", "General Motors", "Volkswagen"],
+    correta: 0,
+    explicacao: "A Toyota foi precursora na introdução de instrumentos e técnicas de controle e redução de desperdícios, identificando os sete tipos clássicos.",
+    monstro: { nome: "Samurai do Caos", tint: 0 }
+  },
+  {
+    pergunta: "Segundo a Toyota, qual é considerada a MAIOR fonte de desperdício na produção?",
+    alternativas: ["Superprodução", "Estoque", "Defeitos", "Transporte"],
+    correta: 0,
+    explicacao: "A superprodução é a maior fonte de desperdício: produzir mais do que o necessário esconde problemas e gera todos os outros desperdícios.",
+    monstro: { nome: "Lord Superprodução", tint: 15 }
+  },
+  {
+    pergunta: "Filas longas no caixa de um supermercado caracterizam qual desperdício?",
+    alternativas: ["Espera", "Transporte", "Movimentação", "Processamento"],
+    correta: 0,
+    explicacao: "Tempo de espera é o desperdício de recursos ociosos aguardando processamento, como clientes parados na fila.",
+    monstro: { nome: "Estagnador Eterno", tint: 190 }
+  },
+  {
+    pergunta: "Qual a diferença entre desperdício de TRANSPORTE e MOVIMENTAÇÃO?",
+    alternativas: ["Transporte é de materiais; movimentação é de pessoas", "São sinônimos", "Transporte é interno; movimentação é externa", "Transporte é manual; movimentação é automatizada"],
+    correta: 0,
+    explicacao: "Transporte refere-se à movimentação de materiais. Movimentação refere-se ao deslocamento ineficiente de pessoas no posto de trabalho.",
+    monstro: { nome: "Caos do Layout", tint: 130 }
+  },
+  {
+    pergunta: "Burocracia excessiva e etapas que não agregam valor caracterizam qual desperdício?",
+    alternativas: ["Processamento", "Espera", "Superprodução", "Defeitos"],
+    correta: 0,
+    explicacao: "Quando etapas que não agregam valor continuam sendo executadas (carimbos múltiplos, burocracia), trata-se de desperdício de processamento.",
+    monstro: { nome: "Tirano do Carimbo", tint: 45 }
+  },
+  {
+    pergunta: "A filosofia de delegação de decisões e valorização da mão de obra, que apoia a redução de defeitos, é chamada de:",
+    alternativas: ["Empowerment", "Outsourcing", "Benchmarking", "Downsizing"],
+    correta: 0,
+    explicacao: "O empowerment delega decisões e valoriza a mão de obra, ajudando a reduzir defeitos pois cada operário se torna verificador da qualidade.",
+    monstro: { nome: "Sombra do Controle Cego", tint: 270 }
+  },
+  {
+    pergunta: "Sobre o desperdício de estoque, qual afirmação é correta?",
+    alternativas: ["Implica perdas de investimento e de espaço físico", "É sempre necessário e não pode ser reduzido", "Só envolve custos fixos", "Não está relacionado à qualidade"],
+    correta: 0,
+    explicacao: "Estoques desnecessários representam capital parado, ocupação de espaço, deterioração. São o 'colchão' que esconde problemas do processo.",
+    monstro: { nome: "Acumulador Insaciável", tint: 75 }
+  },
+  {
+    pergunta: "O Just-in-Time (JIT) caracteriza-se por uma produção:",
+    alternativas: ["Puxada pela demanda", "Empurrada por previsões isoladas", "Sempre na capacidade máxima", "Baseada em grandes lotes"],
+    correta: 0,
+    explicacao: "No JIT a produção é puxada pela demanda: produz-se em cada estágio somente os itens realmente necessários, nas quantidades e momentos corretos.",
+    monstro: { nome: "Bruxa do Empurrão Falso", tint: 290 }
+  },
+  {
+    pergunta: "Qual o principal mérito da produção enxuta segundo o material?",
+    alternativas: ["Desviar o foco de economias de escala para economias de tempo", "Aumentar o tamanho dos lotes", "Centralizar o controle de qualidade", "Eliminar todos os fornecedores externos"],
+    correta: 0,
+    explicacao: "O maior mérito da produção enxuta foi desviar o foco da fabricação das economias de escala para economias de tempo.",
+    monstro: { nome: "Colosso da Escala Burra", tint: 25 }
+  },
+  {
+    pergunta: "A Gestão de Perdas (GP) busca:",
+    alternativas: ["Medir o distanciamento entre condição ideal e real dos ativos", "Aumentar os estoques de segurança", "Centralizar todas as decisões na alta gerência", "Eliminar o setor de qualidade"],
+    correta: 0,
+    explicacao: "A Gestão de Perdas mede a deterioração entre condição ideal e real dos ativos, estabelecendo metas de recuperação.",
+    monstro: { nome: "Devorador da Eficiência", tint: 100 }
+  },
+  {
+    pergunta: "O principal objetivo do Desdobramento da Função Qualidade (QFD) é:",
+    alternativas: ["Traduzir a voz do cliente em requisitos técnicos", "Eliminar a necessidade de pesquisa de mercado", "Reduzir o quadro de funcionários", "Aumentar o preço final do produto"],
+    correta: 0,
+    explicacao: "O QFD transforma a voz do cliente em requisitos técnicos claros, mensuráveis e operacionais.",
+    monstro: { nome: "Surdo do Mercado", tint: 230 }
+  },
+  {
+    pergunta: "Qual é a principal ferramenta do QFD, que relaciona necessidades do cliente a características técnicas?",
+    alternativas: ["Casa da Qualidade", "Diagrama de Ishikawa", "Gráfico de Pareto", "Curva ABC"],
+    correta: 0,
+    explicacao: "A Casa da Qualidade é a matriz central do QFD, relacionando demandas dos clientes a características técnicas e permitindo priorizar.",
+    monstro: { nome: "Mago da Casa Caída", tint: 260 }
+  },
+  {
+    pergunta: "Sobre o desenvolvimento de fornecedores, qual afirmação é correta?",
+    alternativas: ["A iniciativa parte da empresa contratante, que oferece suporte ao fornecedor", "É responsabilidade exclusiva do fornecedor melhorar", "Todos os fornecedores devem ser desenvolvidos igualmente", "Limita-se a apertar o preço de compra"],
+    correta: 0,
+    explicacao: "A empresa contratante estabelece padrões rigorosos e oferece suporte (treinamentos, consultorias, auditorias) ao fornecedor estratégico.",
+    monstro: { nome: "Lobo do Menor Preço", tint: 50 }
+  },
+  // BOSS FINAL
+  {
+    pergunta: "O conceito de Custo Total de Aquisição (CTA) na seleção de fornecedores significa que se considera:",
+    alternativas: ["Preço, transporte, inspeção, falhas e manutenção", "Apenas o preço de tabela", "Só o custo de transporte", "Apenas o custo financeiro do pagamento"],
+    correta: 0,
+    explicacao: "O CTA abrange preço mais custos indiretos. Decisões baseadas só no menor preço são a ilusão contábil que pode sair caro no longo prazo. ISO 9000 reforça a necessidade de processos auditáveis.",
+    monstro: { nome: "BOSS: Caos da Qualidade", tint: 40, boss: true }
+  }
+];
+
+// ============================================
+// PERSONAGENS - Turma de Administração
+// ============================================
+const PERSONAGENS = [
+  { nome: "Brenda", classe: "Guardiã da Qualidade", cor: "#ff7ab6", hue: 320 },
+  { nome: "Carlos", classe: "Cavaleiro do Processo", cor: "#75f59b", hue: 110 },
+  { nome: "Leticia", classe: "Arqueira da Inovação", cor: "#57c7ff", hue: 200 },
+  { nome: "Maria Laura", classe: "Maga dos Gates", cor: "#f7c96d", hue: 40 },
+  { nome: "Monique", classe: "Sentinela dos Fornecedores", cor: "#c084fc", hue: 270 }
+];
+
+const VIDAS_INICIAIS = 5;
+const CHAVE_RECORDE = 'dungeon_qualidade_recorde_v1';
+
+let selected = PERSONAGENS[1];
+let lastMode = "quick";
+let state = null;
+
+// ============================================
+// UTILS
+// ============================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function qs(id) { return document.getElementById(id); }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  qs(id).classList.add('active');
+}
+function toast(msg) {
+  const t = qs('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ============================================
+// SELEÇÃO DE PERSONAGEM
+// ============================================
+function renderCharacters() {
+  const box = qs('characters');
+  box.innerHTML = '';
+  PERSONAGENS.forEach((p) => {
+    const btn = document.createElement('button');
+    btn.className = 'card' + (p.nome === selected.nome ? ' selected' : '');
+    btn.style.setProperty('--card', p.cor);
+    btn.innerHTML = `
+      <div class="mini-sprite" style="filter:drop-shadow(0 8px 0 rgba(0,0,0,.35)) drop-shadow(0 0 14px ${p.cor}) hue-rotate(${p.hue - 110}deg)"></div>
+      <div class="card-name" style="color:${p.cor}">${p.nome}</div>
+      <div class="card-role">${p.classe}</div>
+    `;
+    btn.onclick = () => { selected = p; renderCharacters(); };
+    box.appendChild(btn);
+  });
+}
+
+// ============================================
+// PREPARAR PERGUNTAS
+// ============================================
+function normalizeQuestions(mode) {
+  // No modo full, mantém o boss no fim
+  let lista;
+  if (mode === 'full') {
+    const boss = BANCO_PERGUNTAS[BANCO_PERGUNTAS.length - 1];
+    const resto = BANCO_PERGUNTAS.slice(0, -1);
+    lista = [...shuffle(resto), boss];
+  } else {
+    // Quick: 15 perguntas aleatórias incluindo o boss no fim
+    const boss = BANCO_PERGUNTAS[BANCO_PERGUNTAS.length - 1];
+    const resto = BANCO_PERGUNTAS.slice(0, -1);
+    lista = [...shuffle(resto).slice(0, 14), boss];
+  }
+
+  // Embaralha alternativas mantendo registro da correta
+  return lista.map(q => {
+    const alts = q.alternativas.map((texto, original) => ({ texto, original }));
+    const shuffled = shuffle(alts);
+    return {
+      pergunta: q.pergunta,
+      alternativas: shuffled.map(a => a.texto),
+      correta: shuffled.findIndex(a => a.original === q.correta),
+      explicacao: q.explicacao,
+      monstro: q.monstro
+    };
+  });
+}
+
+// ============================================
+// INÍCIO DO JOGO
+// ============================================
+function startGame(mode) {
+  lastMode = mode;
+  state = {
+    mode,
+    questions: normalizeQuestions(mode),
+    index: 0,
+    lives: VIDAS_INICIAIS,
+    score: 0,
+    acertos: 0,
+    streak: 0,
+    maxStreak: 0,
+    answered: false,
+    log: []
+  };
+
+  // Aplica cor do personagem ao herói
+  document.documentElement.style.setProperty('--heroAura', selected.cor);
+  document.documentElement.style.setProperty('--hero-hue', `${selected.hue - 110}deg`);
+  const heroSprite = qs('heroSprite');
+  heroSprite.style.filter = `drop-shadow(0 0 14px ${selected.cor}) drop-shadow(0 0 6px ${selected.cor}) hue-rotate(${selected.hue - 110}deg)`;
+
+  qs('heroNameHud').textContent = selected.nome;
+  qs('heroPlate').textContent = selected.nome;
+  showScreen('game');
+  renderQuestion();
+}
+
+// ============================================
+// HUD
+// ============================================
+function updateHud() {
+  qs('roomHud').textContent = `${state.index + 1}/${state.questions.length}`;
+  qs('progressFill').style.width = `${(state.index / state.questions.length) * 100}%`;
+  qs('hearts').innerHTML = Array.from({length: VIDAS_INICIAIS},
+    (_, i) => `<span class="heart ${i < state.lives ? '' : 'off'}">♥</span>`).join('');
+}
+
+function resetSprites() {
+  const hs = qs('heroSprite'), ms = qs('monsterSprite');
+  const hw = qs('heroWrap'), mw = qs('monsterWrap');
+  hs.className = 'sprite hero-sprite';
+  ms.className = 'sprite monster-sprite';
+  hw.classList.remove('attack');
+  mw.classList.remove('attack');
+  qs('dungeon').classList.remove('shake');
+}
+
+// ============================================
+// RENDERIZAR PERGUNTA / SALA
+// ============================================
+function renderQuestion() {
+  resetSprites();
+  state.answered = false;
+  const q = state.questions[state.index];
+  const m = q.monstro;
+  const isBoss = m.boss;
+
+  // Aplica tint do monstro
+  document.documentElement.style.setProperty('--monsterTint', `${m.tint}deg`);
+
+  qs('monsterPlate').textContent = m.nome;
+  if (isBoss) qs('monsterSprite').classList.add('boss');
+  else qs('monsterSprite').classList.remove('boss');
+
+  const kicker = isBoss
+    ? `⚔ Sala Final • ${m.nome}`
+    : `Sala ${state.index + 1} • ${m.nome}`;
+  qs('questionKicker').textContent = kicker;
+  qs('questionText').textContent = q.pergunta;
+  qs('feedback').textContent = '';
+  qs('explain').classList.remove('show');
+  qs('explain').innerHTML = '';
+  qs('btnNext').style.display = 'none';
+
+  qs('answers').innerHTML = '';
+  q.alternativas.forEach((alt, i) => {
+    const b = document.createElement('button');
+    b.className = 'answer';
+    b.innerHTML = `<span class="letter">${String.fromCharCode(65 + i)}</span><span>${alt}</span>`;
+    b.onclick = () => answer(i);
+    qs('answers').appendChild(b);
+  });
+  updateHud();
+}
+
+// ============================================
+// EFEITOS DE COMBATE
+// ============================================
+function flash(id) {
+  const el = qs(id);
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 560);
+}
+
+function spawnDamage(targetId, damage, isHero) {
+  const target = qs(targetId);
+  const dungeon = qs('dungeon');
+  const rect = target.getBoundingClientRect();
+  const dungeonRect = dungeon.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = 'damage-num ' + (isHero ? 'dmg-hero' : 'dmg-monster');
+  el.textContent = `-${damage}`;
+  el.style.left = `${rect.left - dungeonRect.left + rect.width / 2 - 20}px`;
+  el.style.top = `${rect.top - dungeonRect.top - 10}px`;
+  dungeon.appendChild(el);
+  setTimeout(() => el.remove(), 1200);
+}
+
+async function heroAttack() {
+  const hs = qs('heroSprite'), hw = qs('heroWrap'), ms = qs('monsterSprite');
+  hw.classList.add('attack');
+  hs.classList.add('attack');
+  await sleep(280);
+  flash('monsterHit');
+  spawnDamage('monsterWrap', 25 + state.streak * 3, false);
+  await sleep(160);
+  ms.classList.add('hurt');
+  await sleep(330);
+  ms.className = 'sprite monster-sprite dead';
+  if (state.questions[state.index].monstro.boss) ms.classList.add('boss');
+  await sleep(360);
+  hw.classList.remove('attack');
+  hs.className = 'sprite hero-sprite';
+}
+
+async function monsterAttack() {
+  const ms = qs('monsterSprite'), mw = qs('monsterWrap'), hs = qs('heroSprite');
+  const isBoss = state.questions[state.index].monstro.boss;
+  mw.classList.add('attack');
+  ms.classList.add('attack');
+  await sleep(280);
+  flash('heroHit');
+  spawnDamage('heroWrap', isBoss ? 35 : 20, true);
+  qs('dungeon').classList.add('shake');
+  await sleep(160);
+  hs.classList.add('hurt');
+  await sleep(330);
+  mw.classList.remove('attack');
+  ms.className = 'sprite monster-sprite';
+  if (isBoss) ms.classList.add('boss');
+  if (state.lives <= 0) {
+    hs.className = 'sprite hero-sprite dead';
+  } else {
+    hs.className = 'sprite hero-sprite';
+  }
+  qs('dungeon').classList.remove('shake');
+}
+
+// ============================================
+// RESPONDER
+// ============================================
+async function answer(i) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.index];
+  const buttons = [...document.querySelectorAll('.answer')];
+  buttons.forEach(b => b.disabled = true);
+  buttons[q.correta].classList.add('correct');
+
+  const acertou = i === q.correta;
+  if (acertou) {
+    state.acertos++;
+    state.streak++;
+    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+    const ganho = 100 + Math.min(50, state.streak * 10) + (q.monstro.boss ? 200 : 0);
+    state.score += ganho;
+    const msg = q.monstro.boss
+      ? `⚔ BOSS DERROTADO! ${selected.nome} salvou o reino. +${ganho}`
+      : `✅ Acertou! ${selected.nome} atacou o monstro. Combo: ${state.streak}`;
+    qs('feedback').textContent = msg;
+    state.log.push({ ok:true, pergunta:q.pergunta, correta:q.alternativas[q.correta], sua:q.alternativas[i], explicacao:q.explicacao, monstro:q.monstro.nome });
+    await heroAttack();
+  } else {
+    buttons[i].classList.add('wrong');
+    state.streak = 0;
+    state.lives--;
+    qs('feedback').textContent = `❌ Errou! ${q.monstro.nome} contra-atacou. Vidas: ${state.lives}`;
+    state.log.push({ ok:false, pergunta:q.pergunta, correta:q.alternativas[q.correta], sua:q.alternativas[i], explicacao:q.explicacao, monstro:q.monstro.nome });
+    updateHud();
+    await monsterAttack();
+  }
+
+  qs('explain').innerHTML = `<strong>📖 Explicação:</strong> ${q.explicacao}`;
+  qs('explain').classList.add('show');
+  updateHud();
+
+  if (state.lives <= 0) {
+    qs('btnNext').style.display = 'inline-block';
+    qs('btnNext').textContent = '☠ Ver resultado';
+  } else if (state.index >= state.questions.length - 1) {
+    qs('btnNext').style.display = 'inline-block';
+    qs('btnNext').textContent = '🏆 Finalizar dungeon';
+  } else {
+    qs('btnNext').style.display = 'inline-block';
+    qs('btnNext').textContent = 'Próxima sala ►';
+  }
+}
+
+function nextRoom() {
+  if (state.lives <= 0 || state.index >= state.questions.length - 1) return finishGame();
+  state.index++;
+  renderQuestion();
+}
+
+// ============================================
+// FIM
+// ============================================
+function finishGame() {
+  qs('progressFill').style.width = '100%';
+  const total = state.questions.length;
+  const pct = Math.round((state.acertos / total) * 100);
+  const venceu = state.lives > 0 && pct >= 60;
+
+  qs('endTitle').textContent = venceu ? '🏆 Dungeon Conquistada!' : '☠ Fim da Dungeon';
+  qs('scoreFinal').textContent = state.score;
+  qs('summaryFinal').innerHTML = `
+    <strong>${selected.nome}</strong>, ${selected.classe}<br>
+    <strong>${state.acertos}/${total}</strong> acertos (${pct}%) com <strong>${state.lives}</strong> vida(s) restantes<br>
+    Combo máximo: <strong>${state.maxStreak}</strong>
+  `;
+
+  // Salva recorde
+  salvarRecorde();
+
+  const review = qs('review');
+  review.innerHTML = '';
+  state.log.forEach((r, idx) => {
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    item.innerHTML = `
+      <strong>${r.ok ? '✅' : '❌'} Sala ${idx + 1} - ${r.monstro}</strong><br>
+      ${r.pergunta}<br><br>
+      <span style="color:#cbbd9d">Sua resposta:</span> ${r.sua}<br>
+      <span style="color:#75f59b">Correta:</span> ${r.correta}<br>
+      <small style="color:#ffe7a3">${r.explicacao}</small>
+    `;
+    review.appendChild(item);
+  });
+  showScreen('end');
+}
+
+// ============================================
+// RECORDE
+// ============================================
+function salvarRecorde() {
+  try {
+    let recs = JSON.parse(localStorage.getItem(CHAVE_RECORDE) || '{}');
+    const atual = recs[selected.nome] || { score: 0 };
+    if (state.score > atual.score) {
+      recs[selected.nome] = {
+        score: state.score,
+        acertos: state.acertos,
+        total: state.questions.length,
+        streak: state.maxStreak,
+        data: new Date().toISOString()
+      };
+      localStorage.setItem(CHAVE_RECORDE, JSON.stringify(recs));
+      setTimeout(() => toast(`🏆 Novo recorde de ${selected.nome}!`), 800);
+    }
+  } catch (e) {}
+}
+
+// ============================================
+// COMPARTILHAR
+// ============================================
+function compartilhar() {
+  const total = state.questions.length;
+  const pct = Math.round((state.acertos / total) * 100);
+  const texto = `⚔ Dungeon da Qualidade ⚔
+${selected.nome}, ${selected.classe}
+${state.acertos}/${total} salas (${pct}%) | ${state.score} pts
+Combo máximo: ${state.maxStreak} | Vidas restantes: ${state.lives}
+
+Encara o desafio aí, galera!`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(
+      () => toast('✓ Resultado copiado pro clipboard!'),
+      () => fallbackCopia(texto)
+    );
+  } else {
+    fallbackCopia(texto);
+  }
+}
+
+function fallbackCopia(texto) {
+  const ta = document.createElement('textarea');
+  ta.value = texto;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); toast('✓ Copiado!'); }
+  catch (e) { toast('Falha ao copiar'); }
+  document.body.removeChild(ta);
+}
+
+// ============================================
+// EVENTOS
+// ============================================
+qs('btnQuick').onclick = () => startGame('quick');
+qs('btnFull').onclick = () => startGame('full');
+qs('btnNext').onclick = nextRoom;
+qs('btnQuit').onclick = () => {
+  if (confirm('Desistir da dungeon? Você perderá o progresso atual.')) showScreen('start');
+};
+qs('btnAgain').onclick = () => startGame(lastMode);
+qs('btnHome').onclick = () => showScreen('start');
+qs('btnShare').onclick = compartilhar;
+
+// Atalhos de teclado durante o quiz
+document.addEventListener('keydown', (e) => {
+  if (!qs('game').classList.contains('active')) return;
+  if (state && state.answered) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const b = qs('btnNext');
+      if (b.style.display !== 'none') nextRoom();
+    }
+    return;
+  }
+  const map = { '1':0, '2':1, '3':2, '4':3, 'a':0, 'b':1, 'c':2, 'd':3, 'A':0, 'B':1, 'C':2, 'D':3 };
+  if (e.key in map && state) answer(map[e.key]);
+});
+
+renderCharacters();
+</script>
+</body>
+</html>
